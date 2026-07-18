@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block page_title %}Analiz natijasi{% endblock %}
+{% block content %}
+<div class="card table-card p-4" style="max-width:600px;">
+<h6>{{ lab_test.patient.full_name }} - {{ lab_test.get_test_type_display }}</h6>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}{% include "partials/form_fields.html" %}
+<button class="btn btn-primary mt-2">Saqlash</button>
+<a href="{% url 'laboratory:list' %}" class="btn btn-light mt-2">Bekor qilish</a>
+</form></div>
+{% endblock %}

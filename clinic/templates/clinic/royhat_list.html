@@ -1,0 +1,31 @@
+{% extends "clinic/base.html" %}
+{% block title %}Bemorlar ro'yxati{% endblock %}
+{% block content %}
+    <h2>Bemorlar ro'yxati</h2>
+    <table>
+        <tr>
+            <th>Ism familiya</th>
+            <th>Telefon</th>
+            <th>Shikoyat</th>
+            <th>Bo'lim</th>
+            <th>Holat</th>
+            <th></th>
+        </tr>
+        {% for bemor in bemorlar %}
+        <tr>
+            <td>{{ bemor.ism }} {{ bemor.familiya }}</td>
+            <td>{{ bemor.telefon }}</td>
+            <td>{{ bemor.shikoyat }}</td>
+            <td>{% if bemor.bolim %}{{ bemor.bolim.nomi }} ({{ bemor.bolim.xona_raqami }}-xona){% else %}—{% endif %}</td>
+            <td><span class="holat {{ bemor.holat }}">{{ bemor.get_holat_display }}</span></td>
+            <td>
+                {% if bemor.holat != "tugadi" %}
+                <a class="btn" href="{% url 'holatni_ozgartir' bemor.id %}">Keyingi holat</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">Hozircha bemorlar yo'q.</td></tr>
+        {% endfor %}
+    </table>
+{% endblock %}

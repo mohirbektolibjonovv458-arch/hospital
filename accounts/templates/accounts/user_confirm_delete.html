@@ -1,0 +1,4 @@
+{% extends "partials/confirm_delete_base.html" %}
+{% block delete_title %}Foydalanuvchini o'chirish{% endblock %}
+{% block delete_object %}{{ object }}{% endblock %}
+{% block cancel_url %}{% url 'accounts:user_list' %}{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block page_title %}Hisobotlar{% endblock %}
+{% block content %}
+<div class="row g-3 mb-4">
+    <div class="col-md-4"><div class="card stat-card p-3 text-center"><div class="text-muted small">Kunlik</div><h3>{{ daily_count }}</h3></div></div>
+    <div class="col-md-4"><div class="card stat-card p-3 text-center"><div class="text-muted small">Haftalik</div><h3>{{ weekly_count }}</h3></div></div>
+    <div class="col-md-4"><div class="card stat-card p-3 text-center"><div class="text-muted small">Oylik</div><h3>{{ monthly_count }}</h3></div></div>
+</div>
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card table-card p-3">
+            <h6>Eng ko'p murojaat qilingan bo'limlar</h6>
+            <ul class="list-group list-group-flush">
+            {% for d in top_departments %}<li class="list-group-item d-flex justify-content-between">{{ d.department__name }} <span class="badge bg-primary">{{ d.total }}</span></li>{% empty %}<li class="list-group-item text-muted">Ma'lumot yo'q</li>{% endfor %}
+            </ul>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card table-card p-3">
+            <h6>Eng band doktorlar</h6>
+            <ul class="list-group list-group-flush">
+            {% for d in busiest_doctors %}<li class="list-group-item d-flex justify-content-between">{{ d.doctor__full_name }} <span class="badge bg-primary">{{ d.total }}</span></li>{% empty %}<li class="list-group-item text-muted">Ma'lumot yo'q</li>{% endfor %}
+            </ul>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card table-card p-3">
+            <h6>Eng ko'p bemor qabul qilgan registratorlar</h6>
+            <ul class="list-group list-group-flush">
+            {% for r in top_registrators %}<li class="list-group-item d-flex justify-content-between">{{ r.registered_by__first_name }} {{ r.registered_by__last_name }} <span class="badge bg-primary">{{ r.total }}</span></li>{% empty %}<li class="list-group-item text-muted">Ma'lumot yo'q</li>{% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

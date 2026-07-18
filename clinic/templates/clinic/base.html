@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Kasalxona CRM{% endblock %}</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5f7;
+            margin: 0;
+            padding: 0;
+            color: #222;
+        }
+        header {
+            background: #2e7d6e;
+            color: #fff;
+            padding: 18px 20px;
+            text-align: center;
+        }
+        header h1 { margin: 0; font-size: 22px; }
+        nav {
+            background: #256156;
+            text-align: center;
+            padding: 10px;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 12px;
+            font-size: 14px;
+        }
+        nav a:hover { text-decoration: underline; }
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 14px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        button, .btn {
+            background: #2e7d6e;
+            color: #fff;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        button:hover, .btn:hover { background: #256156; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+            font-size: 14px;
+        }
+        th { background: #f0f0f0; }
+        .holat {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            color: #fff;
+        }
+        .kutmoqda { background: #e0a800; }
+        .qabulda { background: #2e7d6e; }
+        .tugadi { background: #888; }
+        .natija-box {
+            text-align: center;
+            padding: 20px;
+        }
+        .natija-box .xona {
+            font-size: 40px;
+            font-weight: bold;
+            color: #2e7d6e;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🏥 Kasalxona CRM tizimi</h1>
+    </header>
+    <nav>
+        <a href="{% url 'royhatga_olish' %}">Ro'yxatga olish</a>
+        <a href="{% url 'bemorlar_royhati' %}">Bemorlar ro'yxati</a>
+        <a href="/admin/">Admin panel</a>
+    </nav>
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

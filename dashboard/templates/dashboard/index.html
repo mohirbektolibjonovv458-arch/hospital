@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block page_title %}Bosh sahifa{% endblock %}
+{% block content %}
+<div class="row g-3 mb-4">
+    <div class="col-md-3 col-sm-6">
+        <div class="card stat-card p-3 d-flex flex-row align-items-center gap-3">
+            <div class="icon-box bg-primary-subtle text-primary"><i class="bi bi-person-plus"></i></div>
+            <div><div class="text-muted small">Bugungi bemorlar</div><h4 class="mb-0">{{ today_patients }}</h4></div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="card stat-card p-3 d-flex flex-row align-items-center gap-3">
+            <div class="icon-box bg-warning-subtle text-warning"><i class="bi bi-activity"></i></div>
+            <div><div class="text-muted small">Davolanayotgan</div><h4 class="mb-0">{{ in_treatment }}</h4></div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="card stat-card p-3 d-flex flex-row align-items-center gap-3">
+            <div class="icon-box bg-success-subtle text-success"><i class="bi bi-check-circle"></i></div>
+            <div><div class="text-muted small">Tugatilgan tashriflar</div><h4 class="mb-0">{{ completed_today }}</h4></div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="card stat-card p-3 d-flex flex-row align-items-center gap-3">
+            <div class="icon-box bg-info-subtle text-info"><i class="bi bi-hourglass-split"></i></div>
+            <div><div class="text-muted small">Kutayotganlar</div><h4 class="mb-0">{{ waiting_appointments }}</h4></div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="card stat-card p-3 d-flex flex-row align-items-center gap-3">
+            <div class="icon-box bg-secondary-subtle text-secondary"><i class="bi bi-door-open"></i></div>
+            <div><div class="text-muted small">Bo'sh xonalar</div><h4 class="mb-0">{{ free_rooms }}</h4></div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="card stat-card p-3 d-flex flex-row align-items-center gap-3">
+            <div class="icon-box bg-danger-subtle text-danger"><i class="bi bi-door-closed"></i></div>
+            <div><div class="text-muted small">Band xonalar</div><h4 class="mb-0">{{ occupied_rooms }}</h4></div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="card stat-card p-3 d-flex flex-row align-items-center gap-3">
+            <div class="icon-box bg-primary-subtle text-primary"><i class="bi bi-person-badge"></i></div>
+            <div><div class="text-muted small">Doktorlar soni</div><h4 class="mb-0">{{ doctor_count }}</h4></div>
+        </div>
+    </div>
+</div>
+
+<div class="card table-card p-3">
+    <h6 class="mb-3">So'nggi ro'yxatga olingan bemorlar</h6>
+    <table class="table table-hover align-middle">
+        <thead><tr><th>№</th><th>F.I.Sh</th><th>Telefon</th><th>Shikoyat</th><th>Holati</th><th>Kelgan vaqt</th></tr></thead>
+        <tbody>
+        {% for p in recent_patients %}
+        <tr>
+            <td>#{{ p.queue_number }}</td>
+            <td><a href="{% url 'patients:detail' p.pk %}">{{ p.full_name }}</a></td>
+            <td>{{ p.phone }}</td>
+            <td>{{ p.complaint|truncatechars:40 }}</td>
+            <td>
+                {% if p.priority == 'urgent' %}<span class="badge bg-danger badge-status">Shoshilinch</span>
+                {% else %}<span class="badge bg-secondary badge-status">Oddiy</span>{% endif %}
+            </td>
+            <td>{{ p.arrival_datetime|date:"Y-m-d H:i" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="text-center text-muted">Ma'lumot yo'q</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

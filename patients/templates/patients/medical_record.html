@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block page_title %}Elektron tibbiy karta{% endblock %}
+{% block content %}
+<div class="card table-card p-4 mb-3">
+    <h5>{{ patient.full_name }} - Elektron tibbiy karta</h5>
+    <p class="text-muted">{{ patient.age }} yosh, {{ patient.get_gender_display }}, {{ patient.phone }}</p>
+</div>
+{% for a in appointments %}
+<div class="card table-card p-3 mb-2">
+    <div class="d-flex justify-content-between">
+        <strong>{{ a.created_at|date:"Y-m-d H:i" }} - {{ a.doctor|default:"Doktor tayinlanmagan" }}</strong>
+        <span class="badge bg-info-subtle text-info-emphasis">{{ a.get_status_display }}</span>
+    </div>
+    <p class="mb-1"><strong>Tashxis:</strong> {{ a.diagnosis|default:"-" }}</p>
+    <p class="mb-1"><strong>Tekshiruv natijasi:</strong> {{ a.exam_result|default:"-" }}</p>
+    <p class="mb-1"><strong>Tavsiya:</strong> {{ a.recommendation|default:"-" }}</p>
+    <p class="mb-1"><strong>Retsept:</strong> {{ a.prescription|default:"-" }}</p>
+    {% if a.next_appointment_date %}<p class="mb-0 text-muted small">Keyingi uchrashuv: {{ a.next_appointment_date }}</p>{% endif %}
+</div>
+{% empty %}
+<p class="text-muted">Hozircha tashrif yozuvi yo'q.</p>
+{% endfor %}
+{% endblock %}

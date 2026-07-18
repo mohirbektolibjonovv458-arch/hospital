@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block page_title %}Doktor ma'lumotlari{% endblock %}
+{% block content %}
+<div class="card table-card p-4">
+    <h5>Dr. {{ doctor.full_name }}</h5>
+    <p class="text-muted">{{ doctor.specialization }} - {{ doctor.department }}</p>
+    <p><i class="bi bi-telephone"></i> {{ doctor.phone }} | <i class="bi bi-envelope"></i> {{ doctor.email }}</p>
+    <p><i class="bi bi-clock"></i> {{ doctor.work_hours }} | <i class="bi bi-door-open"></i> {{ doctor.room|default:"-" }}</p>
+    <a href="{% url 'doctors:list' %}" class="btn btn-light">Orqaga</a>
+</div>
+{% endblock %}

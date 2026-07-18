@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block page_title %}Bemorni yo'naltirish{% endblock %}
+{% block content %}
+<div class="card table-card p-4" style="max-width:650px;">
+<h6 class="mb-3">Bemor: {{ patient.full_name }} (#{{ patient.queue_number }})</h6>
+<p class="text-muted small">Shikoyat: {{ patient.complaint }}</p>
+<form method="post">{% csrf_token %}
+{{ form.department.label_tag }} {{ form.department }}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('id_department').addEventListener('change', function() {
+        loadDoctorsForDepartment(this.value, 'id_doctor', "{% url 'appointments:ajax_doctors_by_department' %}");
+    });
+});
+</script>
+<div class="mb-3 mt-2">{{ form.doctor.label_tag }} {{ form.doctor }}</div>
+<div class="mb-3">{{ form.room.label_tag }} {{ form.room }}</div>
+<div class="mb-3">{{ form.status.label_tag }} {{ form.status }}</div>
+<button class="btn btn-primary mt-2">Yo'naltirish</button>
+<a href="{% url 'patients:detail' patient.pk %}" class="btn btn-light mt-2">Bekor qilish</a>
+</form></div>
+{% endblock %}

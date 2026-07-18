@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block page_title %}Analizlar{% endblock %}
+{% block content %}
+<form class="mb-3" method="get">
+    <select name="status" class="form-select w-auto d-inline-block" onchange="this.form.submit()">
+        <option value="">Barcha holatlar</option>
+        <option value="pending" {% if request.GET.status == "pending" %}selected{% endif %}>Kutilmoqda</option>
+        <option value="done" {% if request.GET.status == "done" %}selected{% endif %}>Bajarildi</option>
+    </select>
+</form>
+<div class="card table-card p-3">
+<table class="table table-hover align-middle">
+<thead><tr><th>Bemor</th><th>Turi</th><th>Doktor</th><th>Holati</th><th>Sana</th><th></th></tr></thead>
+<tbody>
+{% for l in lab_tests %}
+<tr>
+    <td><a href="{% url 'patients:detail' l.patient.pk %}">{{ l.patient.full_name }}</a></td>
+    <td>{{ l.get_test_type_display }}</td>
+    <td>{{ l.doctor|default:"-" }}</td>
+    <td>{% if l.status == 'done' %}<span class="badge bg-success">Bajarildi</span>{% else %}<span class="badge bg-warning text-dark">Kutilmoqda</span>{% endif %}</td>
+    <td>{{ l.created_at|date:"Y-m-d H:i" }}</td>
+    <td><a href="{% url 'laboratory:result' l.pk %}" class="btn btn-sm btn-primary">Natija kiritish</a></td>
+</tr>
+{% empty %}<tr><td colspan="6" class="text-center text-muted">Analiz topilmadi</td></tr>{% endfor %}
+</tbody>
+</table>
+{% include "partials/pagination.html" %}
+</div>
+{% endblock %}

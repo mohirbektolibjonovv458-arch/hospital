@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block page_title %}{% block delete_title %}O'chirish{% endblock %}{% endblock %}
+{% block content %}
+<div class="card table-card p-4" style="max-width:500px;">
+    <p>"<strong>{% block delete_object %}{{ object }}{% endblock %}</strong>" ni rostdan ham o'chirmoqchimisiz?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger confirm-delete-btn">Ha, o'chirish</button>
+        <a href="{% block cancel_url %}{% endblock %}" class="btn btn-light">Bekor qilish</a>
+    </form>
+</div>
+{% endblock %}

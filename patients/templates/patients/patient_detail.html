@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block page_title %}Bemor: {{ patient.full_name }}{% endblock %}
+{% block content %}
+<div class="row g-3">
+    <div class="col-md-5">
+        <div class="card table-card p-4">
+            <h5>{{ patient.full_name }} <span class="badge bg-primary">#{{ patient.queue_number }}</span></h5>
+            <p class="text-muted mb-2">{{ patient.age }} yosh, {{ patient.get_gender_display }}</p>
+            <p><i class="bi bi-telephone"></i> {{ patient.phone }}</p>
+            <p><i class="bi bi-card-text"></i> {{ patient.passport_or_id }}</p>
+            <p><i class="bi bi-geo-alt"></i> {{ patient.address|default:"-" }}</p>
+            <p><strong>Shikoyat:</strong> {{ patient.complaint }}</p>
+            <p><strong>Holati:</strong>
+                {% if patient.priority == 'urgent' %}<span class="badge bg-danger">Shoshilinch</span>{% else %}<span class="badge bg-secondary">Oddiy</span>{% endif %}
+            </p>
+            <p class="small text-muted">Kelgan vaqt: {{ patient.arrival_datetime|date:"Y-m-d H:i" }}</p>
+            <div class="d-flex flex-wrap gap-2 mt-2">
+                <a href="{% url 'appointments:route' patient.pk %}" class="btn btn-sm btn-primary"><i class="bi bi-arrow-right-circle"></i> Yo'naltirish</a>
+                <a href="{% url 'laboratory:order' patient.pk %}" class="btn btn-sm btn-info"><i class="bi bi-flask"></i> Analizga yuborish</a>
+                <a href="{% url 'payments:create' patient.pk %}" class="btn btn-sm btn-success"><i class="bi bi-cash"></i> To'lov qo'shish</a>
+                <a href="{% url 'patients:medical_record' patient.pk %}" class="btn btn-sm btn-outline-dark"><i class="bi bi-file-medical"></i> Tibbiy karta</a>
+                <a href="{% url 'patients:visit_slip' patient.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-file-pdf"></i> PDF varaqa</a>
+            </div>
+            <div class="mt-3 text-center">
+                <img src="{% url 'patients:qr_code' patient.pk %}" alt="QR" width="120">
+                <p class="small text-muted">QR kod orqali topish</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-7">
+        <div class="card table-card p-3 mb-3">
+            <h6>Tashriflar tarixi</h6>
+            <table class="table table-sm">
+                <thead><tr><th>Sana</th><th>Bo'lim</th><th>Doktor</th><th>Holati</th></tr></thead>
+                <tbody>
+                {% for a in appointments %}
+                <tr>
+                    <td>{{ a.created_at|date:"Y-m-d H:i" }}</td>
+                    <td>{{ a.department }}</td>
+                    <td>{{ a.doctor }}</td>
+                    <td><span class="badge bg-info-subtle text-info-emphasis">{{ a.get_status_display }}</span></td>
+                </tr>
+                {% empty %}<tr><td colspan="4" class="text-muted text-center">Tashrif yo'q</td></tr>{% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="card table-card p-3">
+            <h6>To'lovlar</h6>
+            <table class="table table-sm">
+                <thead><tr><th>Xizmat</th><th>Narxi</th><th>Holati</th><th>Sana</th></tr></thead>
+                <tbody>
+                {% for p in payments %}
+                <tr>
+                    <td>{{ p.service_name }}</td>
+                    <td>{{ p.price }}</td>
+                    <td>{% if p.is_paid %}<span class="badge bg-success">To'landi</span>{% else %}<span class="badge bg-danger">To'lanmadi</span>{% endif %}</td>
+                    <td>{{ p.payment_date|default:"-" }}</td>
+                </tr>
+                {% empty %}<tr><td colspan="4" class="text-muted text-center">To'lov yo'q</td></tr>{% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

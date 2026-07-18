@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block page_title %}Tashriflar{% endblock %}
+{% block content %}
+<form class="mb-3" method="get">
+    <select name="status" class="form-select w-auto d-inline-block" onchange="this.form.submit()">
+        <option value="">Barcha holatlar</option>
+        {% for val, label in appointments.0.Status.choices %}{% endfor %}
+        <option value="waiting" {% if request.GET.status == "waiting" %}selected{% endif %}>Kutmoqda</option>
+        <option value="with_doctor" {% if request.GET.status == "with_doctor" %}selected{% endif %}>Doktor qabulida</option>
+        <option value="sent_to_lab" {% if request.GET.status == "sent_to_lab" %}selected{% endif %}>Analizga yuborildi</option>
+        <option value="sent_to_xray" {% if request.GET.status == "sent_to_xray" %}selected{% endif %}>Rentgenga yuborildi</option>
+        <option value="treating" {% if request.GET.status == "treating" %}selected{% endif %}>Davolanmoqda</option>
+        <option value="completed" {% if request.GET.status == "completed" %}selected{% endif %}>Tugallandi</option>
+        <option value="cancelled" {% if request.GET.status == "cancelled" %}selected{% endif %}>Bekor qilindi</option>
+    </select>
+</form>
+<div class="card table-card p-3">
+<table class="table table-hover align-middle">
+<thead><tr><th>Bemor</th><th>Bo'lim</th><th>Doktor</th><th>Xona</th><th>Holati</th><th></th></tr></thead>
+<tbody>
+{% for a in appointments %}
+<tr>
+    <td><a href="{% url 'patients:detail' a.patient.pk %}">#{{ a.patient.queue_number }} {{ a.patient.full_name }}</a></td>
+    <td>{{ a.department|default:"-" }}</td>
+    <td>{{ a.doctor|default:"-" }}</td>
+    <td>{{ a.room|default:"-" }}</td>
+    <td><span class="badge bg-info-subtle text-info-emphasis badge-status">{{ a.get_status_display }}</span></td>
+    <td>
+        {% if user.is_doctor %}<a href="{% url 'appointments:examine' a.pk %}" class="btn btn-sm btn-primary">Ko'rish</a>{% endif %}
+        {% if a.status != 'cancelled' and a.status != 'completed' %}
+        <a href="{% url 'appointments:cancel' a.pk %}" class="btn btn-sm btn-outline-danger confirm-delete-btn">Bekor qilish</a>
+        {% endif %}
+    </td>
+</tr>
+{% empty %}<tr><td colspan="6" class="text-center text-muted">Tashrif topilmadi</td></tr>{% endfor %}
+</tbody>
+</table>
+{% include "partials/pagination.html" %}
+</div>
+{% endblock %}

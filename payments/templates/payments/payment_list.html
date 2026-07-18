@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block page_title %}To'lovlar{% endblock %}
+{% block content %}
+<form class="mb-3" method="get">
+    <select name="status" class="form-select w-auto d-inline-block" onchange="this.form.submit()">
+        <option value="">Barchasi</option>
+        <option value="paid" {% if request.GET.status == "paid" %}selected{% endif %}>To'langan</option>
+        <option value="unpaid" {% if request.GET.status == "unpaid" %}selected{% endif %}>To'lanmagan</option>
+    </select>
+</form>
+<div class="card table-card p-3">
+<table class="table table-hover align-middle">
+<thead><tr><th>Bemor</th><th>Xizmat</th><th>Narxi</th><th>Holati</th><th>Sana</th><th></th></tr></thead>
+<tbody>
+{% for p in payments %}
+<tr>
+    <td><a href="{% url 'patients:detail' p.patient.pk %}">{{ p.patient.full_name }}</a></td>
+    <td>{{ p.service_name }}</td>
+    <td>{{ p.price }}</td>
+    <td>{% if p.is_paid %}<span class="badge bg-success">To'landi</span>{% else %}<span class="badge bg-danger">To'lanmadi</span>{% endif %}</td>
+    <td>{{ p.payment_date|default:"-" }}</td>
+    <td>
+        <a href="{% url 'payments:update' p.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+        <a href="{% url 'payments:delete' p.pk %}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+    </td>
+</tr>
+{% empty %}<tr><td colspan="6" class="text-center text-muted">To'lov topilmadi</td></tr>{% endfor %}
+</tbody>
+</table>
+{% include "partials/pagination.html" %}
+</div>
+{% endblock %}

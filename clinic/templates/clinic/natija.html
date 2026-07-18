@@ -1,0 +1,16 @@
+{% extends "clinic/base.html" %}
+{% block title %}Natija{% endblock %}
+{% block content %}
+    <div class="natija-box">
+        <p>Hurmatli <b>{{ bemor.ism }} {{ bemor.familiya }}</b>, siz muvaffaqiyatli ro'yxatga olindingiz!</p>
+        {% if bemor.bolim %}
+            <p>Sizga tavsiya etilgan bo'lim:</p>
+            <div class="xona">{{ bemor.bolim.nomi }}</div>
+            <p>Iltimos, <b>{{ bemor.bolim.xona_raqami }}-xona</b>ga boring.</p>
+        {% else %}
+            <p>Sizga mos bo'lim topilmadi. Iltimos, qabulxonaga murojaat qiling.</p>
+        {% endif %}
+        <br>
+        <a class="btn" href="{% url 'royhatga_olish' %}">Yana bemor qo'shish</a>
+    </div>
+{% endblock %}

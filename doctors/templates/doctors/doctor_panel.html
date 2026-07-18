@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block page_title %}Doktor paneli{% endblock %}
+{% block content %}
+<h5 class="mb-3">Xush kelibsiz, Dr. {{ doctor.full_name }}</h5>
+<div class="card table-card p-3">
+<table class="table table-hover align-middle">
+<thead><tr><th>Navbat</th><th>Bemor</th><th>Shikoyat</th><th>Xona</th><th>Holati</th><th></th></tr></thead>
+<tbody>
+{% for a in appointments %}
+<tr>
+    <td>#{{ a.patient.queue_number }}</td>
+    <td>{{ a.patient.full_name }}</td>
+    <td>{{ a.patient.complaint|truncatechars:40 }}</td>
+    <td>{{ a.room|default:"-" }}</td>
+    <td><span class="badge bg-info-subtle text-info-emphasis badge-status">{{ a.get_status_display }}</span></td>
+    <td><a href="{% url 'appointments:examine' a.pk %}" class="btn btn-sm btn-primary">Ko'rish / Tashxis</a></td>
+</tr>
+{% empty %}
+<tr><td colspan="6" class="text-center text-muted">Sizga yuborilgan bemorlar yo'q</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}
